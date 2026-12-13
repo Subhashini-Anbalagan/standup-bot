@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=venom&color=gradient&customColorList=6,11,20&height=220&section=header&text=StandupBot&fontSize=72&fontColor=ffffff&fontAlignY=42&desc=Daily%20standups%2C%20without%20the%20meeting%20chaos&descAlignY=64&descSize=20" width="100%"/>
+<img src="readme-banner.svg" alt="StandupBot Kanban board — Yesterday, Today, Blockers" width="100%"/>
 
 <br/>
 
