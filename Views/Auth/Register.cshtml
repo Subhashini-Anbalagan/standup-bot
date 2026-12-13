@@ -1,0 +1,120 @@
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-5">
+
+        <!-- Logo / Header -->
+        <div class="text-center mb-4">
+            <div style="width: 70px; height: 70px;
+                        background: linear-gradient(135deg, #1E3A5F, #2E86AB);
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        margin: 0 auto 15px auto;
+                        box-shadow: 0 4px 15px rgba(46,134,171,0.4);">
+                <i class="bi bi-person-plus" style="font-size: 2rem; color: white;"></i>
+            </div>
+            <h2 style="color: #1E3A5F; font-weight: 700;">Create Account</h2>
+            <p style="color: #7F8C8D;">Join the Standup Bot team</p>
+        </div>
+
+        <!-- Register Card -->
+        <div class="card">
+            <div class="card-header"
+                 style="background: linear-gradient(135deg, #1E3A5F, #2E86AB);
+                        color: white;">
+                <i class="bi bi-person-plus me-2"></i>Register
+            </div>
+            <div class="card-body p-4">
+
+                <!-- Error Message -->
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">
+                        <i class="bi bi-exclamation-circle me-2"></i>
+                        @ViewBag.Error
+                    </div>
+                }
+
+                <!-- Success Message -->
+                @if (ViewBag.Success != null)
+                {
+                    <div class="alert alert-success">
+                        <i class="bi bi-check-circle me-2"></i>
+                        @ViewBag.Success
+                    </div>
+                }
+
+                <!-- Register Form -->
+                <form method="post">
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-person me-1"></i>Full Name
+                        </label>
+                        <input type="text"
+                               name="name"
+                               class="form-control"
+                               placeholder="Enter your full name"
+                               required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-envelope me-1"></i>Email Address
+                        </label>
+                        <input type="email"
+                               name="email"
+                               class="form-control"
+                               placeholder="Enter your email"
+                               required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-lock me-1"></i>Password
+                        </label>
+                        <input type="password"
+                               name="password"
+                               class="form-control"
+                               placeholder="Create a password"
+                               required />
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">
+                            <i class="bi bi-people me-1"></i>Select Role
+                        </label>
+                        <select name="role" class="form-control" required>
+                            <option value="">-- Select Role --</option>
+                            <option value="Member">👤 Member</option>
+                            <option value="Manager">👔 Manager</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-person-check me-2"></i>Create Account
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+        <!-- Login Link -->
+        <div class="text-center mt-3">
+            <p style="color: #7F8C8D;">
+                Already have an account?
+                <a href="/Auth/Login"
+                   style="color: #2E86AB; font-weight: 600;
+                          text-decoration: none;">
+                    Login here
+                </a>
+            </p>
+        </div>
+
+    </div>
+</div>

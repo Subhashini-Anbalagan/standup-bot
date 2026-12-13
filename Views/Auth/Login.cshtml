@@ -1,0 +1,87 @@
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-5">
+
+        <!-- Logo / Header -->
+        <div class="text-center mb-4">
+            <div style="width: 70px; height: 70px;
+                        background: linear-gradient(135deg, #1E3A5F, #2E86AB);
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        margin: 0 auto 15px auto;
+                        box-shadow: 0 4px 15px rgba(46,134,171,0.4);">
+                <i class="bi bi-robot" style="font-size: 2rem; color: white;"></i>
+            </div>
+            <h2 style="color: #1E3A5F; font-weight: 700;">Welcome Back!</h2>
+            <p style="color: #7F8C8D;">Sign in to Standup Bot</p>
+        </div>
+
+        <!-- Login Card -->
+        <div class="card">
+            <div class="card-header"
+                 style="background: linear-gradient(135deg, #1E3A5F, #2E86AB);
+                        color: white;">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Login
+            </div>
+            <div class="card-body p-4">
+
+                <!-- Error Message -->
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">
+                        <i class="bi bi-exclamation-circle me-2"></i>
+                        @ViewBag.Error
+                    </div>
+                }
+
+                <!-- Login Form -->
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-envelope me-1"></i>Email Address
+                        </label>
+                        <input type="email"
+                               name="email"
+                               class="form-control"
+                               placeholder="Enter your email"
+                               required />
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">
+                            <i class="bi bi-lock me-1"></i>Password
+                        </label>
+                        <input type="password"
+                               name="password"
+                               class="form-control"
+                               placeholder="Enter your password"
+                               required />
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                    </button>
+                </form>
+
+            </div>
+        </div>
+
+        <!-- Register Link -->
+        <div class="text-center mt-3">
+            <p style="color: #7F8C8D;">
+                Don't have an account?
+                <a href="/Auth/Register"
+                   style="color: #2E86AB; font-weight: 600;
+                          text-decoration: none;">
+                    Register here
+                </a>
+            </p>
+        </div>
+
+    </div>
+</div>
